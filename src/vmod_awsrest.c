@@ -326,7 +326,7 @@ void vmod_v4_generic(VRT_CTX,
 	tmpform[0]=0;
 	char *ptmpform = &tmpform[0];
 
-	char *adr = strchr(requrl, (int)'?');
+	const char *adr = strchr(requrl, (int)'?');
 	if(adr == NULL){
 		sprintf(pcanonical_request,"%s\n%s\n\n%s\n%s\n%s",
 			method,
@@ -409,7 +409,7 @@ vmod_lf(VRT_CTX){
 
 VCL_STRING
 vmod_formurl(VRT_CTX, VCL_STRING url){
-	char *adr, *ampadr, *eqadr;
+	const char *adr, *ampadr, *eqadr;
 	char *pp, *p;
 	unsigned u;
 	int len = 0;
